@@ -231,6 +231,17 @@ public class DeskClock extends BaseActivity
         mFragmentUtils = new FragmentUtils(this);
         // Mirror changes made to the selected tab into UiDataModel.
         mBottomNavigation = findViewById(R.id.bottom_view);
+        final View fragmentContainer = findViewById(R.id.fragment_container);
+        final View fabContainer = findViewById(R.id.fab_container);
+        mBottomNavigation.addOnLayoutChangeListener(
+                (bar, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+                    final int height = bottom - top;
+                    if (height == oldBottom - oldTop) return;
+                    fragmentContainer.setPadding(fragmentContainer.getPaddingLeft(),
+                            fragmentContainer.getPaddingTop(), fragmentContainer.getPaddingRight(),
+                            height);
+                    fabContainer.setTranslationY(-height);
+                });
         mBottomNavigation.setOnItemSelectedListener(mNavigationListener);
 
         // Honor changes to the selected tab from outside entities.
