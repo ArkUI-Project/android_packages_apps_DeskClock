@@ -319,5 +319,16 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
+
+        <!-- Clock capability service for ArkAssistant (alarms, timers, stopwatch).
+             Protected by the platform-only APP_CAPABILITY permission. -->
+        <service
+            android:name=".capability.ClockApiService"
+            android:exported="true"
+            android:permission="org.arkui.assistant.permission.APP_CAPABILITY">
+            <intent-filter>
+                <action android:name="org.arkui.assistant.action.CLOCK_API" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
