@@ -15,8 +15,7 @@
   limitations under the License.
 -->
 <resources>
-    <style name="Theme.Toolbar.Settings" parent="Theme.Material3Expressive.DynamicColors.Dark.NoActionBar">
-        <item name="colorPrimary">?attr/colorSurface</item>
-        <item name="colorSecondary">?attr/colorPrimary</item>
+    <style name="Theme.Toolbar.Settings" parent="Theme.DeskClock">
+        <item name="android:actionBarItemBackground">@drawable/clock_header_button</item>
     </style>
 </resources>

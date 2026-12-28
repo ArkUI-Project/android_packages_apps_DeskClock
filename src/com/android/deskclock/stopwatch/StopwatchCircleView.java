@@ -19,7 +19,6 @@ package com.android.deskclock.stopwatch;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.util.AttributeSet;
@@ -75,7 +74,7 @@ public final class StopwatchCircleView extends View {
 
         mCompletedColor = ThemeUtils.resolveColor(context, R.attr.colorPrimary);
         mCircleColor = ThemeUtils.resolveColor(context, R.attr.colorSurfaceVariant);
-        mMarkerColor = Color.WHITE;
+        mMarkerColor = ThemeUtils.resolveColor(context, R.attr.colorOnSurface);
 
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.STROKE);

@@ -22,9 +22,7 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
 import android.os.Vibrator;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -34,13 +32,11 @@ import android.widget.CompoundButton;
 import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 import com.android.deskclock.AnimatorUtils;
 import com.android.deskclock.ItemAdapter;
 import com.android.deskclock.R;
-import com.android.deskclock.ThemeUtils;
 import com.android.deskclock.Utils;
 import com.android.deskclock.alarms.AlarmTimeClickHandler;
 import com.android.deskclock.data.DataModel;
@@ -78,11 +74,6 @@ public final class ExpandedAlarmViewHolder extends AlarmItemViewHolder {
         repeatDays = itemView.findViewById(R.id.repeat_days);
 
         final Context context = itemView.getContext();
-        itemView.setBackground(new LayerDrawable(new Drawable[] {
-                ContextCompat.getDrawable(context, R.drawable.alarm_background),
-                ThemeUtils.resolveDrawable(context, R.attr.selectableItemBackground)
-        }));
-
         // Build button for each day.
         final List<Integer> weekdays = DataModel.getDataModel().getWeekdayOrder().getCalendarDays();
         dayButtons = new CompoundButton[] {
@@ -149,7 +140,7 @@ public final class ExpandedAlarmViewHolder extends AlarmItemViewHolder {
         final AlarmInstance alarmInstance = itemHolder.getAlarmInstance();
         final Context context = itemView.getContext();
         bindEditLabel(context, alarm);
-        bindDaysOfWeekButtons(alarm, context);
+        bindDaysOfWeekButtons(alarm);
         bindVibrator(alarm);
         bindRingtone(context, alarm);
         bindPreemptiveDismissButton(context, alarm, alarmInstance);
@@ -184,18 +175,11 @@ public final class ExpandedAlarmViewHolder extends AlarmItemViewHolder {
         ringtone.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null);
     }
 
-    private void bindDaysOfWeekButtons(Alarm alarm, Context context) {
+    private void bindDaysOfWeekButtons(Alarm alarm) {
         final List<Integer> weekdays = DataModel.getDataModel().getWeekdayOrder().getCalendarDays();
         for (int i = 0; i < weekdays.size(); i++) {
             final CompoundButton dayButton = dayButtons[i];
-            if (alarm.daysOfWeek.isBitOn(weekdays.get(i))) {
-                dayButton.setChecked(true);
-                dayButton.setTextColor(ThemeUtils.resolveColor(context,
-                        android.R.attr.windowBackground));
-            } else {
-                dayButton.setChecked(false);
-                dayButton.setTextColor(Color.WHITE);
-            }
+            dayButton.setChecked(alarm.daysOfWeek.isBitOn(weekdays.get(i)));
         }
     }
 

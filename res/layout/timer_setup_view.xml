@@ -60,7 +60,7 @@
         android:layout_height="0dp"
         android:ellipsize="none"
         android:gravity="center"
-        android:fontFamily="sans-serif"
+        android:fontFamily="@*android:string/config_bodyFontFamily"
         android:textColor="?android:attr/textColorPrimary"
         android:textSize="@dimen/timer_setup_digit_font_size"
         tools:text="12h34m56s"

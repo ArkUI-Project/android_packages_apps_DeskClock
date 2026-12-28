@@ -44,6 +44,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
@@ -211,7 +212,12 @@ public class AlarmActivity extends BaseActivity
         titleView.setText(mAlarmInstance.getLabelOrDefault(this));
         Utils.setTimeFormat(digitalClock, false);
 
-        mCurrentHourColor = ThemeUtils.resolveColor(this, android.R.attr.windowBackground);
+        // The alarm layout stays dark even when the tab activity uses the light palette.
+        mCurrentHourColor = ThemeUtils.resolveColor(mContentView.getContext(),
+                android.R.attr.windowBackground);
+        getWindow().getInsetsController().setSystemBarsAppearance(0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
         getWindow().setBackgroundDrawable(new ColorDrawable(mCurrentHourColor));
 
         mAlarmButton.setOnTouchListener(this);

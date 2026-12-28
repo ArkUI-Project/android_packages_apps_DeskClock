@@ -28,13 +28,14 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@null"
+        android:background="@color/clock_surface_container"
         app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingEnd="12dp"
             app:contentInsetStart="0dp"
             tools:ignore="RtlSymmetry"
             android:gravity="center">
@@ -44,7 +45,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:layout_marginStart="24dp"
+                android:layout_marginStart="16dp"
                 style="@style/TextAppearance.Title" />
 
         </androidx.appcompat.widget.Toolbar>
@@ -86,9 +87,7 @@
                     app:layout_constraintEnd_toStartOf="@id/fab"
                     app:layout_constraintHorizontal_bias="0.6"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:backgroundTint="?attr/colorSecondary"
-                    app:tint="?attr/colorOnSecondary" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/fab"
@@ -101,9 +100,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:tint="?attr/colorOnPrimary" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/right_button"
@@ -115,9 +112,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.4"
                     app:layout_constraintStart_toEndOf="@id/fab"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:backgroundTint="?attr/colorSecondary"
-                    app:tint="?attr/colorOnSecondary" />
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

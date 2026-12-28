@@ -25,7 +25,8 @@
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?colorPrimary"
+        android:background="@color/clock_surface_container"
+        app:elevation="0dp"
         android:fitsSystemWindows="true"
         android:outlineAmbientShadowColor="@android:color/transparent"
         android:outlineSpotShadowColor="@android:color/transparent"
@@ -35,7 +36,8 @@
             android:id="@+id/action_bar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:theme="?android:attr/actionBarTheme"
+            android:titleTextAppearance="@style/TextAppearance.Title"
+            android:titleTextColor="@color/clock_on_surface"
             android:transitionName="shared_element_view" />
 
     </com.google.android.material.appbar.AppBarLayout>
