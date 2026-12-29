@@ -19,7 +19,6 @@ android_app {
     ],
     product_specific: true,
     static_libs: [
-        "ArkUIWidgets",
         "androidx.annotation_annotation",
         "androidx.collection_collection",
         "androidx.arch.core_core-common",
