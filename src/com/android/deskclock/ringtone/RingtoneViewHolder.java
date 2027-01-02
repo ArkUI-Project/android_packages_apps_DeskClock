@@ -63,9 +63,9 @@ final class RingtoneViewHolder extends ItemAdapter.ItemViewHolder<RingtoneHolder
     @Override
     protected void onBindItemView(RingtoneHolder itemHolder) {
         mNameView.setText(itemHolder.getName());
-        final boolean opaque = itemHolder.isSelected() || !itemHolder.hasPermissions();
-        mNameView.setAlpha(opaque ? 1f : .63f);
-        mImageView.setAlpha(opaque ? 1f : .63f);
+        final boolean emphasized = itemHolder.isSelected() || !itemHolder.hasPermissions();
+        mNameView.setTextColor(itemView.getContext().getColor(emphasized
+                ? R.color.clock_on_surface : R.color.clock_on_surface_variant));
         mImageView.clearColorFilter();
 
         final int itemViewType = getItemViewType();
@@ -84,7 +84,8 @@ final class RingtoneViewHolder extends ItemAdapter.ItemViewHolder<RingtoneHolder
 
         mSelectedView.setVisibility(itemHolder.isSelected() ? VISIBLE : GONE);
 
-        final int bgColorId = itemHolder.isSelected() ? R.color.white_08p : R.color.transparent;
+        final int bgColorId = itemHolder.isSelected()
+                ? R.color.clock_secondary_container : R.color.transparent;
         itemView.setBackgroundColor(ContextCompat.getColor(itemView.getContext(), bgColorId));
 
         if (itemViewType == VIEW_TYPE_CUSTOM_SOUND) {

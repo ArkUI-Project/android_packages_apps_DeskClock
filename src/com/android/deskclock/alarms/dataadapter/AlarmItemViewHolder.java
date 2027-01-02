@@ -18,11 +18,16 @@ package com.android.deskclock.alarms.dataadapter;
 
 import android.animation.Animator;
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.deskclock.AlarmUtils;
 import com.android.deskclock.AnimatorUtils;
@@ -46,7 +51,8 @@ public abstract class AlarmItemViewHolder extends ItemAdapter.ItemViewHolder<Ala
         implements ItemAnimator.OnAnimateChangeListener {
 
     public static final float CLOCK_ENABLED_ALPHA = 1f;
-    public static final float CLOCK_DISABLED_ALPHA = 0.69f;
+    // Disabled alarms use secondary ink. Dimming the entire row also fades weekday labels.
+    public static final float CLOCK_DISABLED_ALPHA = CLOCK_ENABLED_ALPHA;
 
     public static final float ANIM_STANDARD_DELAY_MULTIPLIER = 1f / 6f;
     public static final float ANIM_LONG_DURATION_MULTIPLIER = 2f / 3f;
@@ -88,10 +94,32 @@ public abstract class AlarmItemViewHolder extends ItemAdapter.ItemViewHolder<Ala
     @Override
     protected void onBindItemView(final AlarmItemHolder itemHolder) {
         final Alarm alarm = itemHolder.item;
+        bindRowBackground();
         bindOnOffSwitch(alarm);
         bindClock(alarm);
         final Context context = itemView.getContext();
         itemView.setContentDescription(clock.getText() + " " + alarm.getLabelOrDefault(context));
+    }
+
+    private void bindRowBackground() {
+        final int position = getBindingAdapterPosition();
+        final RecyclerView.Adapter<?> adapter = getBindingAdapter();
+        if (position == RecyclerView.NO_POSITION || adapter == null) {
+            return;
+        }
+
+        final Resources res = itemView.getResources();
+        final float outer = res.getDimension(R.dimen.alarm_outer_corner);
+        final float inner = res.getDimension(R.dimen.alarm_inner_corner);
+        final float top = position == 0 ? outer : inner;
+        final float bottom = position == adapter.getItemCount() - 1 ? outer : inner;
+        final float[] corners = {top, top, top, top, bottom, bottom, bottom, bottom};
+
+        // Only the outside of the group is fully rounded. Keep the ripple mask identical
+        // to the fill when a recycled row changes position.
+        final RippleDrawable row = (RippleDrawable) itemView.getBackground().mutate();
+        ((GradientDrawable) row.getDrawable(0)).setCornerRadii(corners);
+        ((GradientDrawable) row.findDrawableByLayerId(android.R.id.mask)).setCornerRadii(corners);
     }
 
     protected void bindOnOffSwitch(Alarm alarm) {
@@ -102,7 +130,8 @@ public abstract class AlarmItemViewHolder extends ItemAdapter.ItemViewHolder<Ala
 
     protected void bindClock(Alarm alarm) {
         clock.setTime(alarm.hour, alarm.minutes);
-        clock.setAlpha(alarm.enabled ? CLOCK_ENABLED_ALPHA : CLOCK_DISABLED_ALPHA);
+        clock.setTextColor(itemView.getContext().getColor(alarm.enabled
+                ? R.color.clock_on_surface : R.color.clock_on_surface_variant));
         Typeface oldTypeface = alarm.enabled ? clock.getTypeface() : null;
         clock.setTypeface(oldTypeface, alarm.enabled ? Typeface.BOLD : Typeface.NORMAL);
     }

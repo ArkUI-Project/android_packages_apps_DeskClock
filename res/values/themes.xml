@@ -17,18 +17,46 @@
 
 <resources>
 
-    <style name="Theme.DeskClock" parent="Theme.Material3Expressive.DynamicColors.Dark.NoActionBar">
+    <style name="Theme.DeskClock" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
         <item name="android:colorBackgroundFloating">?attr/colorBackgroundFloating</item>
-        <item name="android:navigationBarColor">?attr/colorSurfaceVariant</item>
+        <!-- The dynamic parent already supplies the palette. Keep these surface assignments
+             when the application requests the Material dynamic colour overlay. -->
+        <item name="dynamicColorThemeOverlay">@null</item>
+        <item name="android:colorBackground">@color/clock_surface_container</item>
+        <item name="colorSurface">@color/clock_surface_container</item>
+        <item name="colorSurfaceVariant">@color/clock_surface_container_highest</item>
+        <item name="colorOnSurface">@color/clock_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/clock_on_surface_variant</item>
+        <item name="colorPrimary">@color/clock_primary</item>
+        <item name="colorOnPrimary">@color/clock_on_primary</item>
+        <item name="colorPrimaryContainer">@color/clock_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/clock_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/clock_secondary_container</item>
+        <item name="colorAccent">@color/clock_primary</item>
+        <item name="android:colorAccent">@color/clock_primary</item>
+        <item name="android:textColorPrimary">@color/clock_on_surface</item>
+        <item name="android:textColorSecondary">@color/clock_on_surface_variant</item>
+        <item name="android:textColorHint">@color/clock_on_surface_variant</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLightStatusBar">@bool/clock_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/clock_light_bars</item>
+        <item name="actionBarItemBackground">@drawable/clock_header_button</item>
+        <item name="actionButtonStyle">@style/Widget.DeskClock.ActionButton</item>
         <item name="popupMenuBackground">@drawable/popup_background</item>
         <item name="floatingActionButtonStyle">@style/Widget.DeskClock.FloatingActionButton</item>
 
         <item name="android:timePickerStyle">@style/Widget.TimePicker</item>
-        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:windowBackground">@color/clock_surface_container</item>
         <item name="android:windowContentOverlay">@null</item>
 
         <item name="android:colorForeground">?attr/colorOnSurface</item>
-        <item name="colorBackgroundFloating">?attr/colorSurface</item>
+        <item name="colorBackgroundFloating">@color/clock_surface_bright</item>
         <item name="colorControlActivated">?attr/colorPrimary</item>
         <item name="colorControlNormal">?attr/colorOnSurfaceVariant</item>
         <item name="colorPrimaryDark">?android:attr/colorBackground</item>
@@ -40,10 +68,14 @@
         <item name="actionBarSize">64dp</item>
     </style>
 
+    <!-- Keep white source pixels for the screensaver's user-selected colour filter. -->
+    <style name="ClockNightDisplay" parent="Theme.Material3Expressive.DynamicColors.Dark.NoActionBar">
+        <item name="android:windowBackground">@android:color/system_surface_container_dark</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="actionBarSize">64dp</item>
+    </style>
+
     <style name="Theme.DeskClock.Settings">
-        <item name="colorPrimary">?attr/colorSurface</item>
-        <item name="elevationOverlayColor">?attr/colorPrimary</item>
-        <item name="colorControlActivated">?attr/colorAccent</item>
         <item name="android:dropDownSpinnerStyle">@style/DeskClock.Settings.DropDownSpinnerStyle</item>
     </style>
 
@@ -54,8 +86,16 @@
         <item name="windowNoTitle">false</item>
     </style>
 
+    <!-- The Material toolbar does not read actionBarItemBackground. -->
+    <style name="Widget.DeskClock.ActionButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:background">@drawable/clock_header_button</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+
     <style name="Widget.DeskClock.FloatingActionButton"
         parent="Widget.Material3Expressive.FloatingActionButton">
+        <item name="backgroundTint">@color/clock_primary_container</item>
+        <item name="tint">@color/clock_on_primary_container</item>
         <item name="shapeAppearanceOverlay">
             @style/ShapeAppearance.Material3.Corner.Full
         </item>

@@ -1,12 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:top="8dp"
-        android:left="8dp"
-        android:right="8dp"
-        android:bottom="8dp">
-        <shape android:shape="oval" >
-            <size android:height="20dp" android:width="20dp" />
-            <stroke android:width="1dp" android:color="?attr/colorSecondary" />
+    <item android:width="32dp" android:height="32dp" android:gravity="center">
+        <shape android:shape="oval">
+            <stroke android:width="1dp" android:color="@color/clock_on_surface_variant" />
         </shape>
     </item>
 </layer-list>

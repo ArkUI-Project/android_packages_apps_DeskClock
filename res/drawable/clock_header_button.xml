@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:width="40dp" android:height="40dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/clock_surface_container_highest" />
+        </shape>
+    </item>
+    <item android:id="@android:id/mask" android:width="40dp" android:height="40dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/clock_on_surface" />
+        </shape>
+    </item>
+</ripple>

@@ -28,7 +28,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@null"
+        android:background="@color/clock_surface_container"
         app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
@@ -44,8 +44,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                style="@style/TextAppearance.AppCompat.Widget.ActionBar.Title"
-                android:paddingStart="24dp"
+                style="@style/TextAppearance.Title"
+                android:layout_marginStart="16dp"
                 tools:text="Alarm"/>
 
         </androidx.appcompat.widget.Toolbar>
@@ -87,9 +87,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/fab"
-                app:layout_constraintVertical_bias="0.35"
-                android:backgroundTint="?attr/colorSecondary"
-                android:tint="?attr/colorOnSecondary"/>
+                app:layout_constraintVertical_bias="0.35"/>
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab"
@@ -103,9 +101,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:backgroundTint="?attr/colorPrimary"
-                app:tint="?attr/colorOnPrimary"/>
+                app:layout_constraintTop_toTopOf="parent"/>
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/right_button"
@@ -117,9 +113,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.65"
-                android:backgroundTint="?attr/colorSecondary"
-                android:tint="?attr/colorOnSecondary"/>
+                app:layout_constraintVertical_bias="0.65"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
